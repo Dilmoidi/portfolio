@@ -171,6 +171,12 @@ const fadeUp = {
   show: { opacity: 1, y: 0 },
 };
 
+const getAssetUrl = (path) => {
+  if (!path) return "";
+  const cleanPath = path.startsWith("/") ? path.slice(1) : path;
+  return `${import.meta.env.BASE_URL}${cleanPath}`;
+};
+
 function SectionTitle({ eyebrow, title, text }) {
   return (
     <div className="mx-auto mb-12 max-w-2xl text-center">
@@ -370,7 +376,7 @@ function App() {
               <a href="#projects" className="primary-btn">
                 View Projects
               </a>
-              <a href="/Fathima-Dilsha-Resume.pdf"
+              <a href={getAssetUrl("/Fathima-Dilsha-Resume.pdf")}
                 download="Fathima-Dilsha-Resume.pdf"
                 className="secondary-btn">
                 Download Resume
@@ -393,7 +399,7 @@ function App() {
               <div className="relative">
                 <div className="mx-auto h-72 w-72 overflow-hidden rounded-full border border-white/20 bg-gradient-to-br from-accent via-slate-900 to-cyan p-2 shadow-soft">
                   <img
-                    src="/dilsha-image.png"
+                    src={getAssetUrl("/dilsha-image.png")}
                     alt="Fathima Dilsha"
                     className="h-full w-full rounded-full object-cover object-top"
                   />
@@ -560,7 +566,7 @@ function App() {
                 <div className="relative mb-6 flex h-48 items-end overflow-hidden rounded-[1.5rem] bg-gradient-to-br from-accent/80 via-slate-900 to-cyan/80">
                   {project.image && (
                     <img
-                      src={project.image}
+                      src={getAssetUrl(project.image)}
                       alt={project.title}
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
@@ -654,7 +660,7 @@ function App() {
                       {item.links.map((link) => (
                         <a
                           key={link.name}
-                          href={link.url}
+                          href={getAssetUrl(link.url)}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-slate-300 dark:border-white/10 bg-white/50 dark:bg-white/5 hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-slate-900 text-xs font-semibold transition duration-300"
@@ -685,10 +691,10 @@ function App() {
               <div className="grid grid-cols-2 gap-4 flex-1">
                 <div 
                   className="relative overflow-hidden rounded-2xl col-span-2 h-44 group cursor-pointer"
-                  onClick={() => setSelectedImage({ src: "/topper-award.jpg", alt: "Receiving the Topper Certificate & Medal on Stage" })}
+                  onClick={() => setSelectedImage({ src: getAssetUrl("/topper-award.jpg"), alt: "Receiving the Topper Certificate & Medal on Stage" })}
                 >
                   <img 
-                    src="/topper-award.jpg" 
+                    src={getAssetUrl("/topper-award.jpg")} 
                     alt="Receiving Department Topper Award" 
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -699,10 +705,10 @@ function App() {
                 
                 <div 
                   className="relative overflow-hidden rounded-2xl h-32 group cursor-pointer"
-                  onClick={() => setSelectedImage({ src: "/topper-red-carpet.jpg", alt: "Graduation Regalia Portrait" })}
+                  onClick={() => setSelectedImage({ src: getAssetUrl("/topper-red-carpet.jpg"), alt: "Graduation Regalia Portrait" })}
                 >
                   <img 
-                    src="/topper-red-carpet.jpg" 
+                    src={getAssetUrl("/topper-red-carpet.jpg")} 
                     alt="Graduation portrait on red carpet" 
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
@@ -713,10 +719,10 @@ function App() {
 
                 <div 
                   className="relative overflow-hidden rounded-2xl h-32 group cursor-pointer"
-                  onClick={() => setSelectedImage({ src: "/topper-mother.jpg", alt: "Celebrating with Family" })}
+                  onClick={() => setSelectedImage({ src: getAssetUrl("/topper-mother.jpg"), alt: "Celebrating with Family" })}
                 >
                   <img 
-                    src="/topper-mother.jpg" 
+                    src={getAssetUrl("/topper-mother.jpg")} 
                     alt="With family/mother" 
                     className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
